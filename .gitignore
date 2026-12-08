@@ -34,7 +34,7 @@
 # CUSTOMER DATA
 # ==========================================
 
-documents/*/data.txt
+**/documents/*/data.txt
 *.sql.gz
 *.dump
 *.bak
