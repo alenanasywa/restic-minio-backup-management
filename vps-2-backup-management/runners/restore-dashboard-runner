@@ -1,1 +1,44 @@
 
+#!/bin/bash
+
+set -Eeuo pipefail
+
+RESTORE_SCRIPT="/usr/local/bin/restore-customer.sh"
+
+# Pastikan wrapper dijalankan dengan hak akses root
+if [[ "$EUID" -ne 0 ]]; then
+    echo "Akses ditolak."
+    exit 1
+fi
+
+# Validasi jumlah argumen masukan
+if [[ "$#" -ne 2 ]]; then
+    echo "Penggunaan: $0 <customer> <snapshot-id>"
+    exit 1
+fi
+
+CUSTOMER="$1"
+SNAPSHOT_ID="$2"
+
+# Validasi identitas pelanggan dan format ID snapshot
+case "$CUSTOMER" in
+    customer-a|customer-b|customer-c)
+        ;;
+    *)
+        echo "Customer tidak dikenal."
+        exit 1
+        ;;
+esac
+
+if [[ ! "$SNAPSHOT_ID" =~ ^[a-fA-F0-9]{8,64}$ ]]; then
+    echo "Format ID snapshot tidak valid."
+    exit 1
+fi
+
+# Pastikan skrip utama restore tersedia dan dapat dieksekusi
+if [[ ! -x "$RESTORE_SCRIPT" ]]; then
+    echo "Script restore tidak ditemukan atau tidak dapat dijalankan."
+    exit 1
+fi
+
+exec "$RESTORE_SCRIPT" "$CUSTOMER" "$SNAPSHOT_ID"
