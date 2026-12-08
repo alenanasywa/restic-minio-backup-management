@@ -1,1 +1,38 @@
+#!/bin/bash
 
+set -Eeuo pipefail
+
+BACKUP_SCRIPT="/usr/local/bin/backup-customers.sh"
+
+# Pastikan wrapper dijalankan dengan hak akses root
+if [[ "$EUID" -ne 0 ]]; then
+    echo "Akses ditolak."
+    exit 1
+fi
+
+# Validasi jumlah dan nilai argumen pelanggan
+if [[ "$#" -gt 1 ]]; then
+    echo "Parameter terlalu banyak."
+    echo "Penggunaan: $0 [customer-a|customer-b|customer-c]"
+    exit 1
+fi
+
+if [[ "$#" -eq 1 ]]; then
+    case "$1" in
+        customer-a|customer-b|customer-c)
+            ;;
+        *)
+            echo "Parameter customer tidak valid: $1"
+            echo "Pilihan: customer-a, customer-b, customer-c"
+            exit 1
+            ;;
+    esac
+fi
+
+# Pastikan skrip utama backup tersedia dan dapat dieksekusi
+if [[ ! -x "$BACKUP_SCRIPT" ]]; then
+    echo "Script backup tidak ditemukan atau tidak dapat dijalankan."
+    exit 1
+fi
+
+exec "$BACKUP_SCRIPT" "$@"
