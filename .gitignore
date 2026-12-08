@@ -1,1 +1,77 @@
 
+
+# ==========================================
+# ENVIRONMENT AND DATABASE CONFIGURATION
+# ==========================================
+
+.env
+.env.*
+!.env.example
+
+**/config.php
+**/database.php
+**/db-config.php
+
+# ==========================================
+# CREDENTIALS AND SECRETS
+# ==========================================
+
+*secret*
+*password*
+*credential*
+*.secret
+
+# ==========================================
+# SSL CERTIFICATES AND PRIVATE KEYS
+# ==========================================
+
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ==========================================
+# CUSTOMER DATA
+# ==========================================
+
+documents/*/data.txt
+*.sql.gz
+*.dump
+*.bak
+*.backup
+
+# ==========================================
+# RESTIC BACKUP DATA
+# ==========================================
+
+restic-repository/
+backups/
+staging/
+*.snap
+*.pack
+*.idx
+
+# ==========================================
+# LOGS AND TEMPORARY FILES
+# ==========================================
+
+*.log
+*.tmp
+*.swp
+*.old
+
+# ==========================================
+# DEPENDENCIES AND CACHE
+# ==========================================
+
+vendor/
+node_modules/
+__pycache__/
+*.pyc
+
+# ==========================================
+# SYSTEM FILES
+# ==========================================
+
+.DS_Store
+Thumbs.db
